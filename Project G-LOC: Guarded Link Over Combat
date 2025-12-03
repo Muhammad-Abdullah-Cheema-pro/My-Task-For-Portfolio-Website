@@ -1,0 +1,500 @@
+#include <iostream>
+using namespace std;
+
+	bool prime(int n)
+	 {
+	    if (n < 2) return false;
+	    if (n == 2) return true;
+	    if (n % 2 == 0) return false;
+	    for (int i = 3; i * i <= n; i += 2) {
+	        if (n % i == 0) return false;
+	    }
+	    return true;
+	 }//1st Ftn close
+
+	int Nth_prime(int n)
+	 {
+	    int primeCount = 0;
+	    int num = 2;
+	    while (primeCount < n) {
+	        if (prime(num)) {
+	            primeCount++;
+	            if (primeCount == n) return num;
+	        }
+	        num++;
+	    }
+	    return num;
+	 }//2nd Ftn close
+
+	int gcd(int a, int b)
+	 {
+	    while (b != 0) {
+	        int temp = b;
+	        b = a % b;
+	        a = temp;
+	    }
+	    return a;
+	 }//3rd Ftn close
+
+	int Kth_coprime(int totient, int k)
+	 {
+	    int count = 0;
+	    int num = 1;
+	    while (count < k) {
+	        if (gcd(num, totient) == 1) {
+	            count++;
+	            if (count == k) return num;
+	        }
+	        num++;
+	    }
+	    return num;
+	 }//4th close
+
+	int modInverse(int a, int m)
+	 {
+	    int m0 = m;
+	    int x0 = 0, x1 = 1;
+	    
+	    if (m == 1) return 0;
+	    
+	    while (a > 1) {
+	        int q = a / m;
+	        int t = m;
+	        
+	        m = a % m;
+	        a = t;
+	        t = x0;
+	        
+	        x0 = x1 - q * x0;
+	        x1 = t;
+	    }
+	    
+	    if (x1 < 0) x1 += m0;
+	    
+	    return x1;
+	 }//5th close
+
+	long long modPow(long long base, long long exp, long long mod)
+	 {
+	    long long result = 1;
+	    base = base % mod;
+	    while (exp > 0) {
+	        if (exp % 2 == 1) {
+	            result = (result * base) % mod;
+	        }
+	        exp = exp >> 1;
+	        base = (base * base) % mod;
+	    }
+	    return result;
+	 }//6th Ftn close 
+
+	int cStringLength(const char str[])
+	 {
+	    int len = 0;
+	    while (str[len] != '\0') {
+	        len++;
+	    }
+	    return len;
+	 }//7th Ftn close
+
+	void cStringConcat(char dest[], const char src[])
+	 {
+	    int destLen = cStringLength(dest);
+	    int i = 0;
+	    while (src[i] != '\0') {
+	        dest[destLen + i] = src[i];
+	        i++;
+	    }
+	    dest[destLen + i] = '\0';
+	 }//8th Ftn close
+
+	void cStringCopy(char dest[], const char src[])
+	 {
+	    int i = 0;
+	    while (src[i] != '\0') {
+	        dest[i] = src[i];
+	        i++;
+	    }
+	    dest[i] = '\0';
+	 }//9th Ftn close
+
+	void intToCString(int num, char result[], int resultSize)
+	 {
+	    if (num == 0) {
+	        result[0] = '0';
+	        result[1] = '\0';
+	        return;
+	    }
+	    
+	    char temp[32]; 
+	    int i = 0;
+	    bool isNegative = false;
+	    
+	    if (num < 0) {
+	        isNegative = true;
+	        num = -num;
+	    }
+	    
+	    while (num > 0 && i < 31) {
+	        temp[i++] = '0' + (num % 10);
+	        num /= 10;
+	    }
+	    
+	    int current = 0;
+	    if (isNegative && current < resultSize - 1) {
+	        result[current++] = '-';
+	    }
+	    
+	    while (i > 0 && current < resultSize - 1) {
+	        result[current++] = temp[--i];
+	    }
+	    result[current] = '\0';
+	 }//10th Ftn close
+
+	void longToCString(long long num, char result[], int resultSize)
+	 {
+	    if (num == 0) {
+	        result[0] = '0';
+	        result[1] = '\0';
+	        return;
+	    }
+	    
+	    char temp[32];
+	    int i = 0;
+	    bool isNegative = false;
+	    
+	    if (num < 0) {
+	        isNegative = true;
+	        num = -num;
+	    }
+	    
+	    while (num > 0 && i < 31) {
+	        temp[i++] = '0' + (num % 10);
+	        num /= 10;
+	    }
+	    
+	    int current = 0;
+	    if (isNegative && current < resultSize - 1) {
+	        result[current++] = '-';
+	    }
+	    
+	    while (i > 0 && current < resultSize - 1) {
+	        result[current++] = temp[--i];
+	    }
+	    result[current] = '\0';
+	 }//11th Ftn close
+
+	long long cStringToLongLong(const char str[])
+	 {
+	    long long result = 0;
+	    int i = 0;
+	    bool isNegative = false;
+	    
+	    if (str[0] == '-') {
+	        isNegative = true;
+	        i = 1;
+	    }
+	    
+	    while (str[i] != '\0') {
+	        result = result * 10 + (str[i] - '0');
+	        i++;
+	    }
+	    
+	    return isNegative ? -result : result;
+	 }//12th Ftn close
+
+	void printBinary(unsigned long long num)
+	 {
+	    for (int i = 63; i >= 0; i--) {
+	        cout << ((num >> i) & 1);
+	    }
+	 }//13th Ftn close
+
+	int Valid_Squadron_ID()
+	 {
+	    int Squadron_ID;
+	    while (true)
+		 {
+	        cout << "\n Enter the 4-digit Squadron ID (e.g., 1234) : ";
+	        cin >> Squadron_ID;
+	        if (Squadron_ID >= 0 && Squadron_ID <= 9999)
+			 {
+	            return Squadron_ID;
+	         }
+	        else
+		     {
+	            cout << " Invalid Squadron ID !" << endl;
+	            return 0;
+	         }
+	     }
+	 }//14th Ftn close
+
+	int Valid_Choice(int minChoice, int maxChoice)
+	 {
+	    int choice;
+	    while (true) {
+	        cout << " Choose option : ";
+	        
+	        if (cin >> choice) {
+	            if (choice >= minChoice && choice <= maxChoice) {
+	                return choice;
+	            } else {
+	                cout << "\n Invalid Choice ! Please enter a number between " << minChoice << " and " << maxChoice << ". \n" << endl;
+	            }
+	        } else {
+	            cout << "\n Invalid Choice ! Please enter a numeric value. \n" << endl;
+	            cin.clear();
+	            cin.ignore(10000, '\n');
+	        }
+	    }
+	 }//15th Ftn close
+
+	bool isValidEncryptedStream(const char stream[])
+	 {
+	    int len = cStringLength(stream);
+	    if (len == 0) return false;
+	    
+	    for (int i = 0; i < len; i++) {
+	        char c = stream[i];
+	        if (c != '_' && (c < '0' || c > '9') && c != ' ' && c != '-') {
+	            return false;
+	        }
+	    }
+	    
+	    if (stream[0] == ' ' || stream[len - 1] == ' ') {
+	        return false;
+	    }
+	    
+	    for (int i = 1; i < len; i++) {
+	        if (stream[i] == ' ' && stream[i-1] == ' ') {
+	            return false;
+	        }
+	    }
+	    
+	    return true;
+	 }//16th Ftn close
+
+int main()
+ {
+    const int MAX_ID_STR_LEN = 5;
+    const int MAX_PATTERN_LEN = 17;
+    const int MAX_MSG_LEN = 256;
+    const int MAX_CHUNK_LEN = 8; 
+    const int MAX_STREAM_LEN = MAX_MSG_LEN * MAX_CHUNK_LEN;
+    const int MAX_CHUNKS = MAX_MSG_LEN;
+    
+    int squadron_Aeronautical_Tag = Valid_Squadron_ID();
+    
+    char tag_Str_Four_Digit[MAX_ID_STR_LEN];
+    intToCString(squadron_Aeronautical_Tag, tag_Str_Four_Digit, MAX_ID_STR_LEN);
+    
+    if (cStringLength(tag_Str_Four_Digit) < 4) {
+        char temp[MAX_ID_STR_LEN];
+        cStringCopy(temp, tag_Str_Four_Digit);
+        tag_Str_Four_Digit[0] = '\0'; 
+        int padding = 4 - cStringLength(temp);
+        for(int i = 0; i < padding; ++i) {
+            tag_Str_Four_Digit[i] = '0';
+        }
+        tag_Str_Four_Digit[padding] = '\0';
+        cStringConcat(tag_Str_Four_Digit, temp);
+    }
+    
+    char telemetry_Base_Pattern[MAX_PATTERN_LEN] = "";
+    for(int i = 0; i < 4; ++i) {
+        cStringConcat(telemetry_Base_Pattern, tag_Str_Four_Digit);
+    }
+
+    unsigned long long sensor_Data_64bit = cStringToLongLong(telemetry_Base_Pattern);
+    cout << endl;
+    
+    int even_Bit_Pulse = 0, odd_Bit_Pulse = 0;
+    for (int bit_Index = 0; bit_Index < 64; bit_Index++) {
+        if ((sensor_Data_64bit >> bit_Index) & 1) {
+            if (bit_Index % 2 == 0) even_Bit_Pulse++; 
+            else odd_Bit_Pulse++;                      
+        }
+    }
+    
+    if (even_Bit_Pulse < 5) even_Bit_Pulse = 5;
+    if (odd_Bit_Pulse < 5) odd_Bit_Pulse = 5;
+    
+    int primary_Prime_Seed = Nth_prime(even_Bit_Pulse);
+    int secondary_Prime_Seed = Nth_prime(odd_Bit_Pulse);
+    
+    int comms_Prime_P1 = primary_Prime_Seed;
+    int comms_Prime_P2 = secondary_Prime_Seed;
+    
+    if (even_Bit_Pulse >= odd_Bit_Pulse) {
+        int parity_Shift_Inc = (even_Bit_Pulse % 5) + 1;
+        
+        do {
+            comms_Prime_P1 += parity_Shift_Inc;
+            if (comms_Prime_P1 > 61) comms_Prime_P1 -= 50;
+        } while (!prime(comms_Prime_P1));
+        
+        do {
+            comms_Prime_P2 += parity_Shift_Inc;
+            if (comms_Prime_P2 > 61) comms_Prime_P2 -= 50;
+        } while (!prime(comms_Prime_P2));
+    } else {
+        int parity_Shift_Dec = (odd_Bit_Pulse % 5) + 1;
+        
+        do {
+            comms_Prime_P1 -= parity_Shift_Dec;
+            if (comms_Prime_P1 < 11) comms_Prime_P1 += 50;
+        } while (!prime(comms_Prime_P1));
+        
+        do {
+            comms_Prime_P2 -= parity_Shift_Dec;
+            if (comms_Prime_P2 < 11) comms_Prime_P2 += 50;
+        } while (!prime(comms_Prime_P2));
+    }
+    
+    if (comms_Prime_P1 < 11) comms_Prime_P1 = 11;
+    if (comms_Prime_P1 > 61) comms_Prime_P1 = 61;
+    if (comms_Prime_P2 < 11) comms_Prime_P2 = 11;
+    if (comms_Prime_P2 > 61) comms_Prime_P2 = 61;
+    
+    if (comms_Prime_P1 == comms_Prime_P2) {
+        do {
+            comms_Prime_P2++;
+            if (comms_Prime_P2 > 61) comms_Prime_P2 = 11;
+        } while (!prime(comms_Prime_P2) || comms_Prime_P2 == comms_Prime_P1);
+    }
+    
+    int security_Modulus_N = comms_Prime_P1 * comms_Prime_P2;
+    
+    int phi_Euler_Totient = (comms_Prime_P1 - 1) * (comms_Prime_P2 - 1);
+    
+    int k_Value_Index = even_Bit_Pulse + odd_Bit_Pulse;
+    int public_Encryption_Key_E = Kth_coprime(phi_Euler_Totient, k_Value_Index);
+    
+    int private_Decryption_Key_D = modInverse(public_Encryption_Key_E, phi_Euler_Totient);
+    
+    cout << " -------------------------------------------------- " << endl;
+    cout << "\t Decryption Keypair : {" << security_Modulus_N << ", " << private_Decryption_Key_D << "}" << endl;
+    cout << "\t Encryption Keypair : {" << security_Modulus_N << ", " << public_Encryption_Key_E << "} \n -------------------------------------------------- " << endl;
+    
+    int user_Selection;
+    do {
+        cout << "\n --> Menu :-" << endl;
+        cout << " ----------------------- ";
+        cout << "\n | 1. Encrypt Message. | " << endl;
+        cout << " | 2. Decrypt Message. | " << endl;
+        cout << " | 3. Exit.            | " << endl;
+        cout << " ----------------------- "<<endl;        
+        
+        user_Selection = Valid_Choice(1, 3);
+        cin.ignore(); 
+        
+        if (user_Selection == 1) {
+            cout << "\n Enter Tactical message to Encrypt : ";
+            char plain_Tactical_Message[MAX_MSG_LEN];
+            cin.getline(plain_Tactical_Message, MAX_MSG_LEN);
+            
+            int msg_len = cStringLength(plain_Tactical_Message);
+            if (msg_len == 0) {
+                cout << " Error ! Message cannot be empty." << endl;
+                continue;
+            }
+            
+            cout<<"\n Encrypting Message ... "<<endl;
+            char ciphertext_Data_Stream[MAX_STREAM_LEN] = "";
+            char encrypted_Str_Padded[MAX_CHUNK_LEN];
+            char encrypted_Chunk_Str[10];
+
+            for (int i = 0; i < msg_len; i++) {
+                char current_Char = plain_Tactical_Message[i];
+                int ascii_Value = (int)current_Char;
+                long long encrypted_Chunk = modPow(ascii_Value, public_Encryption_Key_E, security_Modulus_N);
+                
+                longToCString(encrypted_Chunk, encrypted_Chunk_Str, 10);
+                
+                cStringCopy(encrypted_Str_Padded, encrypted_Chunk_Str);
+                int current_len = cStringLength(encrypted_Str_Padded);
+
+                if (current_len < 4) {
+                    char temp_padded[MAX_CHUNK_LEN];
+                    temp_padded[0] = '\0';
+
+                    for(int p = 0; p < 4 - current_len; ++p) {
+                        temp_padded[p] = '0';
+                    }
+                    temp_padded[4 - current_len] = '\0';
+                    cStringConcat(temp_padded, encrypted_Str_Padded);
+                    cStringCopy(encrypted_Str_Padded, temp_padded);
+                }
+                
+                cStringConcat(ciphertext_Data_Stream, encrypted_Str_Padded);
+                if (i < msg_len - 1) {
+                    cStringConcat(ciphertext_Data_Stream, "_");
+                }
+            }
+            
+            cout << "\n Encrypted Data Stream : " << ciphertext_Data_Stream << endl;
+            
+        } else if (user_Selection == 2) {
+            // Decryption Protocol: Angels
+            cout << "\n Enter encrypted data stream : ";
+            char encrypted_Input_Data[MAX_STREAM_LEN];
+            cin.getline(encrypted_Input_Data, MAX_STREAM_LEN);
+            
+            if (!isValidEncryptedStream(encrypted_Input_Data)) {
+                cout << " Invalid encrypted data stream format ! " << endl;
+                continue;
+            }
+            
+            char encrypted_Payload_Chunks[MAX_CHUNKS][MAX_CHUNK_LEN];
+            int chunk_Count = 0;
+            char current_Chunk_Str[MAX_CHUNK_LEN];
+            current_Chunk_Str[0] = '\0';
+            int current_char_index = 0;
+            
+            for (int i = 0; encrypted_Input_Data[i] != '\0'; i++) {
+                char separator_Char = encrypted_Input_Data[i];
+                if (separator_Char == '_') {
+                    if (current_char_index > 0) {
+                        current_Chunk_Str[current_char_index] = '\0';
+                        cStringCopy(encrypted_Payload_Chunks[chunk_Count], current_Chunk_Str);
+                        chunk_Count++;
+                        current_char_index = 0;
+                        current_Chunk_Str[0] = '\0';
+                    }
+                } else {
+                    if (current_char_index < MAX_CHUNK_LEN - 1) {
+                        current_Chunk_Str[current_char_index++] = separator_Char;
+                    }
+                }
+            }
+            if (current_char_index > 0) {
+                current_Chunk_Str[current_char_index] = '\0';
+                cStringCopy(encrypted_Payload_Chunks[chunk_Count], current_Chunk_Str);
+                chunk_Count++;
+            }
+            
+            char decrypted_Tactical_Message[MAX_MSG_LEN];
+            decrypted_Tactical_Message[0] = '\0';
+            int decrypted_msg_idx = 0;
+
+            for (int i = 0; i < chunk_Count; i++) {
+                long long encrypted_Num_Value = cStringToLongLong(encrypted_Payload_Chunks[i]);
+                long long decrypted_ASCII_Result = modPow(encrypted_Num_Value, private_Decryption_Key_D, security_Modulus_N);
+                
+                if (decrypted_ASCII_Result < 0 || decrypted_ASCII_Result > 127) {
+                    cout << " Warning : Decrypted value " << decrypted_ASCII_Result << " is outside valid ASCII range." << endl;
+                }
+                
+                if (decrypted_msg_idx < MAX_MSG_LEN - 1) {
+                    decrypted_Tactical_Message[decrypted_msg_idx++] = (char)decrypted_ASCII_Result;
+                }
+            }
+            decrypted_Tactical_Message[decrypted_msg_idx] = '\0';
+            cout<<"\n Decrypting Message ... "<<endl;
+            cout << "\n Decrypted Message : " << decrypted_Tactical_Message << endl;
+        }
+        
+    } while (user_Selection != 3);
+    
+    cout << "\n G-LOC system terminated." << endl;
+ }//mainclose
